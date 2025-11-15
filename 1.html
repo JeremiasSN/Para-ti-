@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti</title>
+
+    <style>
+        body {
+            font-family: "Trebuchet MS", sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+
+            /* 🎨 Fondo animado multicolor */
+            background: linear-gradient(120deg, #ffb3c6, #ffdd94, #b5e8ff, #d7bfff);
+            background-size: 300% 300%;
+            animation: fondoAnimado 20s ease-in-out infinite;
+        }
+
+        @keyframes fondoAnimado {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 100%; }
+        }
+
+        .hidden { display: none; }
+
+        h2 {
+            font-weight: normal;
+            font-size: 32px;
+            color: white;
+            text-shadow: 0px 0px 10px #ffffff, 0px 0px 20px #ffe6ff;
+        }
+
+        label {
+            color: white;
+            font-size: 20px;
+            text-shadow: 0px 0px 8px #ffffff;
+        }
+
+        input, textarea {
+            font-size: 18px;
+            border-radius: 12px;
+            padding: 10px;
+            border: 2px solid #ffffff;
+            box-shadow: 0px 0px 10px rgba(255,255,255,0.5);
+        }
+
+        button {
+            padding: 14px 30px;
+            cursor: pointer;
+            border-radius: 12px;
+            border: none;
+            background: #ff4f87;
+            color: white;
+            font-size: 20px;
+            transition: 0.3s;
+            box-shadow: 0 0 12px rgba(255,255,255,0.7);
+        }
+
+        button:hover {
+            background: #ff2b73;
+            transform: scale(1.07);
+        }
+
+        .center {
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* ❤️ CUADROS DE MENÚ AHORA SON CORAZONES */
+        .menu-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .corazon-box {
+            width: 170px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 22px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            background: linear-gradient(45deg, #ff4f87, #ff9ee2, #ff5f4f);
+            background-size: 200% 200%;
+            animation: corazonColor 5s infinite alternate;
+            text-shadow: 0 0 10px white;
+            /* Forma de corazón compatible */
+            clip-path: polygon(
+              50% 0%, 61% 15%, 75% 15%, 85% 25%, 85% 40%,
+              50% 100%, 15% 40%, 15% 25%, 25% 15%, 39% 15%
+            );
+        }
+
+        .corazon-box:hover {
+            transform: scale(1.12);
+            filter: brightness(1.2);
+        }
+
+        @keyframes corazonColor {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 50% 0%; }
+        }
+
+        /* ✨ ESTRELLAS BRILLANTES */
+        .estrella {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: brillo 1.5s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes brillo {
+            from { transform: scale(0.6); opacity: .5; }
+            to { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* 💖 CORAZÓN QUE SIGUE EL CURSOR */
+        .corazon {
+            position: fixed;
+            pointer-events: none;
+            animation: flotar 1s ease-out forwards;
+            color: #ff3d7a;
+            text-shadow: 0 0 15px #ff87b3;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-40px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- INTERFACES -->
+<div id="interfaz1" class="interface center">
+    <h2>
+        Mira lo cursi que me has convertido,<br>
+        si esto no es amor entonces soy un loco sin motivo ✨
+    </h2>
+
+    <button onclick="mostrarInterfaz2()">Siguiente</button>
+</div>
+
+<div id="interfaz2" class="interface hidden center">
+    <h2>
+        Qué bueno tenerte aquí…<br>
+        antes de continuar, cuéntame un poquito sobre ti ✨
+    </h2>
+
+    <label>¿Cómo te llamas?</label><br>
+    <input type="text" id="nombre"><br><br>
+
+    <label>¿Cuándo es tu cumpleaños?</label><br>
+    <input type="date" id="cumple"><br><br>
+
+    <label>Elige tu color favorito:</label><br>
+    <input type="color" id="colorFav" value="#ff4477"><br><br>
+
+    <button onclick="guardarDatos()">Continuar</button>
+</div>
+
+<div id="interfaz3" class="interface hidden center">
+    <h2>¿Qué te gustaría ver ahora? ✨</h2>
+
+    <div class="menu-container">
+        <div class="corazon-box" onclick="abrirInterfaz('poemas')">Poemas</div>
+        <div class="corazon-box" onclick="abrirInterfaz('videos')">Videos</div>
+        <div class="corazon-box" onclick="abrirInterfaz('imagenes')">Imágenes</div>
+        <div class="corazon-box" onclick="abrirInterfaz('escribir')">Escribir</div>
+    </div>
+
+    <button onclick="irADespedida()">Finalizar</button>
+</div>
+
+<div id="poemas" class="interface hidden center">
+    <h2>Poemas ✨</h2>
+    <p style="color:white; text-shadow:0 0 6px white;">Aquí pondré los poemas cuando me los envíes.</p>
+    <button onclick="volverMenu()">Volver</button>
+</div>
+
+<div id="videos" class="interface hidden center">
+    <h2>Videos 🎥</h2>
+    <p style="color:white; text-shadow:0 0 6px white;">Aquí colocaré los videos que quieras.</p>
+    <button onclick="volverMenu()">Volver</button>
+</div>
+
+<div id="imagenes" class="interface hidden center">
+    <h2>Imágenes 📷</h2>
+    <p style="color:white; text-shadow:0 0 6px white;">Aquí colocaré las imágenes que quieras.</p>
+    <button onclick="volverMenu()">Volver</button>
+</div>
+
+<div id="escribir" class="interface hidden center">
+    <h2>Escribe lo que quieras 📝</h2>
+    <textarea id="textoUsuario" placeholder="Escribe aquí..."></textarea>
+    <br><br>
+    <button onclick="guardarTexto()">Guardar</button>
+    <p id="confirmacion" style="color:white; font-size:20px;"></p>
+    <br>
+    <button onclick="volverMenu()">Volver</button>
+</div>
+
+<div id="despedida" class="interface hidden center">
+    <h2>Espero que te haya gustado…<br>que tengas un lindo día ✨</h2>
+    <p style="opacity:0.9; font-size:20px; color:white; text-shadow:0 0 6px white;">
+        Gracias por haber pasado por aquí 💛
+    </p>
+    <button onclick="volverMenu()">Volver al menú</button>
+</div>
+
+<script>
+    function mostrarInterfaz2() {
+        document.getElementById("interfaz1").classList.add("hidden");
+        document.getElementById("interfaz2").classList.remove("hidden");
+    }
+
+    function guardarDatos() {
+        let nombre = document.getElementById("nombre").value.trim();
+        let cumple = document.getElementById("cumple").value;
+        let color = document.getElementById("colorFav").value;
+
+        if (!nombre || !cumple || !color) {
+            alert("Por favor completa todos los datos antes de continuar 😊");
+            return;
+        }
+
+        // Guardar en localStorage
+        localStorage.setItem("nombre", nombre);
+        localStorage.setItem("cumple", cumple);
+        localStorage.setItem("colorFav", color);
+
+        document.querySelectorAll(".interface").forEach(div => div.classList.add("hidden"));
+        document.getElementById("interfaz3").classList.remove("hidden");
+    }
+
+    function abrirInterfaz(id) {
+        document.querySelectorAll(".interface").forEach(div => div.classList.add("hidden"));
+        document.getElementById(id).classList.remove("hidden");
+    }
+
+    function volverMenu() {
+        document.querySelectorAll(".interface").forEach(div => div.classList.add("hidden"));
+        document.getElementById("interfaz3").classList.remove("hidden");
+    }
+
+    function guardarTexto() {
+        let txt = document.getElementById("textoUsuario").value.trim();
+        if (txt === "") {
+            alert("Escribe algo primero ✨");
+            return;
+        }
+
+        document.getElementById("confirmacion").innerText = "¡Tu mensaje fue guardado!";
+        document.getElementById("textoUsuario").value = "";
+    }
+
+    function irADespedida() {
+        document.querySelectorAll(".interface").forEach(div => div.classList.add("hidden"));
+        document.getElementById("despedida").classList.remove("hidden");
+    }
+
+    /* ✨ ESTRELLAS ALEATORIAS */
+    setInterval(() => {
+        const estrella = document.createElement("div");
+        estrella.classList.add("estrella");
+        estrella.style.left = Math.random() * window.innerWidth + "px";
+        estrella.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(estrella);
+        setTimeout(() => estrella.remove(), 3000);
+    }, 500);
+
+    /* 💖 CORAZÓN SIGUE AL CURSOR */
+    document.addEventListener("mousemove", e => {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.textContent = "💖";
+        const size = Math.random() * 20 + 16; // tamaño aleatorio entre 16px y 36px
+        corazon.style.fontSize = size + "px";
+        corazon.style.left = e.pageX + "px";
+        corazon.style.top = e.pageY + "px";
+        document.body.appendChild(corazon);
+
+        setTimeout(() => corazon.remove(), 900);
+    });
+
+    // Recuperar datos del usuario si existen
+    window.addEventListener("load", () => {
+        const nombre = localStorage.getItem("nombre");
+        const cumple = localStorage.getItem("cumple");
+        const color = localStorage.getItem("colorFav");
+
+        if(nombre) document.getElementById("nombre").value = nombre;
+        if(cumple) document.getElementById("cumple").value = cumple;
+        if(color) document.getElementById("colorFav").value = color;
+    });
+</script>
+
+</body>
+</html>
